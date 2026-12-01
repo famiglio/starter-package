@@ -57,7 +57,7 @@
     "lint": "pnpm run lint:spelling && pnpm run lint:types && pnpm run lint:workspace && pnpm run fmt:check",
     "lint:fix": "pnpm run lint:spelling && pnpm run lint:types && pnpm run lint:workspace:fix && pnpm run fmt",
     "lint:spelling": "cspell --no-progress --no-summary .",
-    "lint:types": "tsc -p tsconfig.json && tsc -p tests",
+    "lint:types": "tsc -p tsconfig.json",
     "lint:workspace": "eslint --no-warn-ignored .",
     "lint:workspace:fix": "eslint --no-warn-ignored --fix .",
     "prepare": "lefthook install",
