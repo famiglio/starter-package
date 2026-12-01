@@ -50,15 +50,15 @@ These scripts do not follow the grammar, because the names are conventions of th
 | `commit`             | Writes a Conventional Commits message with the czg prompt.                        |
 | `fmt`                | Formats all files with Prettier.                                                  |
 | `fmt:check`          | Checks formatting and changes nothing.                                            |
-| `lint`               | Runs `lint:spelling`, `lint:types`, `lint:workspace` and `fmt:check`.             |
-| `lint:fix`           | Runs `lint:spelling` and `lint:types`, then `lint:workspace:fix` and `fmt`.       |
-| `lint:spelling`      | Checks spelling with CSpell.                                                      |
+| `lint`               | Runs `lint:spelling`, `lint:workspace`, `fmt:check` and `lint:types`, in order.   |
+| `lint:fix`           | Runs `lint:spelling`, `lint:workspace:fix`, `fmt` and `lint:types`, in order.     |
+| `lint:spelling`      | Checks spelling and `cspell:` directives with CSpell.                             |
 | `lint:types`         | Type-checks the sources and the tests without emitting files.                     |
 | `lint:workspace`     | Checks every file with ESLint.                                                    |
 | `lint:workspace:fix` | Checks every file with ESLint and applies the automatic fixes.                    |
 | `prepare`            | Installs the Git hooks with Lefthook.                                             |
-| `release:publish`    | Builds the package and publishes the new version with drpx.                       |
-| `release:version`    | Bumps the version and writes the changelog from the pending changesets.           |
+| `preview:pack`       | Builds the package and lists the files that it would publish.                     |
+| `release:publish`    | Builds the package, then releases and publishes it with drpx.                     |
 | `test`               | Runs the tests once (`vitest run`).                                               |
 | `test:coverage`      | Runs the tests once and writes a coverage report to `coverage/`.                  |
 | `test:watch`         | Runs the tests in watch mode.                                                     |

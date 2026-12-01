@@ -1,3 +1,6 @@
+allowedDeprecatedVersions:
+  mvdan-sh: 0.10.1
+
 allowBuilds:
   lefthook: true
 
@@ -16,7 +19,7 @@ catalog:
   '@famiglio/vscode-config': ^1.1.1
   '@famiglio/typescript-config': ^1.1.1
   '@types/node': ^26.6.11
-  '@typescript/native': npm:typescript@^7.0.2
+  '@typescript/native': npm:typescript@7.1.0-beta
   '@vitest/coverage-v8': ^5.1.2
   cspell: ^10.6.0
   czg: ^1.14.1

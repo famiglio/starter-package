@@ -14,9 +14,9 @@ Starter template for TypeScript npm packages, set up with the
   messages with the czg prompt.
 - **Git hooks**: Lefthook fixes and checks the staged files before each commit,
   and checks the commit message.
-- **Releases**: Changesets for versions and changelogs, and
+- **Releases**: Changesets for the versions and the changelogs, and
   [drpx](https://github.com/famiglio/spellbook/tree/main/packages/drpx) to
-  publish.
+  run the release and publish the package.
 
 ## Requirements
 
@@ -58,10 +58,10 @@ Starter template for TypeScript npm packages, set up with the
 | `pnpm test:coverage`   | Run the tests and write a coverage report.             |
 | `pnpm lint`            | Check spelling, types, lint rules and formatting.      |
 | `pnpm lint:fix`        | Fix lint and formatting problems, then check the rest. |
+| `pnpm preview:pack`    | Build the package and list the files it would publish. |
 | `pnpm fmt`             | Format all files with Prettier.                        |
 | `pnpm commit`          | Write a Conventional Commits message with czg.         |
-| `pnpm release:version` | Apply the pending changesets to the version.           |
-| `pnpm release:publish` | Build the package and publish it with drpx.            |
+| `pnpm release:publish` | Build the package and release it with drpx.            |
 
 ## Release
 
@@ -71,19 +71,18 @@ Starter template for TypeScript npm packages, set up with the
    pnpm changeset
    ```
 
-2. Update the version and the changelog:
-
-   ```sh
-   pnpm release:version
-   ```
-
-3. Build and publish:
+2. Build and release the package:
 
    ```sh
    pnpm release:publish
    ```
 
-drpx reads its settings from `.config/drpx.yml`.
+`release:publish` builds the package, then runs drpx. drpx uses Changesets as
+its release engine: it applies the pending changesets (`changeset version`),
+builds the package again with the new version, commits, tags, pushes and
+publishes it. Do not run `changeset version` yourself: when drpx finds no
+pending changeset, it creates an automatic patch changeset. drpx reads its
+settings from `.config/drpx.yml`.
 
 ## Project layout
 

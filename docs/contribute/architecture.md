@@ -47,6 +47,12 @@ These packages share their data through `@famiglio/shared-spells`, so the tools 
 
 The `exports` field of `package.json` points to `dist/index.js` and `dist/index.d.ts`. Only `dist/` and `LICENSE` are published (`files`).
 
+## Release
+
+[drpx](https://github.com/famiglio/spellbook/tree/main/packages/drpx) runs the release, with [Changesets](https://github.com/changesets/changesets) as its release engine. `pnpm release:publish` builds the package, so a build error stops the release before any file changes, then runs drpx. drpx applies the pending changesets with `changeset version`, builds the package again with the new version, then commits, tags, pushes and publishes it. Its settings are in [`.config/drpx.yml`](../../.config/drpx.yml).
+
+Do not run `changeset version` yourself before a release: when drpx finds no pending changeset, it creates an automatic patch changeset.
+
 ## Dependency Versions
 
 The versions of the dependencies are set once in the `catalog` of [`pnpm-workspace.yaml`](../../pnpm-workspace.yaml). `package.json` refers to them with `catalog:`:
