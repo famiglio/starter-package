@@ -29,13 +29,24 @@ Starter template for TypeScript npm packages, set up with the
 2. In `package.json`, change `name`, `description`, `keywords`, `homepage`,
    `bugs`, `repository` and `author`.
 3. In `.changeset/config.json`, change `repo` to your repository.
-4. Install the dependencies. This also installs the Git hooks:
+4. Replace the repository, package name and contact email in the documentation
+   and in this README. This command lists every file that still mentions them:
+
+   ```sh
+   grep -rlE 'famiglio/starter-package|starter-package|info@dcdavidev\.me' \
+     README.md docs .github
+   ```
+
+5. On GitHub, turn on **Private vulnerability reporting** (Settings → Advanced
+   Security), which [`docs/SECURITY.md`](./docs/SECURITY.md) points to, and
+   install the [Renovate app](https://github.com/apps/renovate).
+6. Install the dependencies. This also installs the Git hooks:
 
    ```sh
    pnpm install
    ```
 
-5. Write your code in `src/` and your tests in `tests/`.
+7. Write your code in `src/` and your tests in `tests/`.
 
 ## Scripts
 
@@ -86,6 +97,13 @@ drpx reads its settings from `.config/drpx.yml`.
 ├── tsconfig.build.json Build to dist/
 └── vitest.config.ts   Test and coverage configuration
 ```
+
+## Contributing
+
+Read the [contributing guide](./docs/CONTRIBUTING.md) before you open a pull
+request, and follow the [code of conduct](./docs/CODE_OF_CONDUCT.md). Report
+vulnerabilities privately, as described in the
+[security policy](./docs/SECURITY.md).
 
 ## License
 
